@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>5 Minute Study Triangle System</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: #0f172a;
+      border-radius: 25px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #facc15;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .timer {
+      font-size: 52px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #38bdf8;
+      letter-spacing: 2px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .start {
+      background: #22c55e;
+      color: white;
+    }
+
+    .pause {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .manual {
+      background: #facc15;
+      color: black;
+    }
+
+    .reset {
+      background: #ef4444;
+      color: white;
+    }
+
+    .progress-text {
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: #e5e7eb;
+    }
+
+    .level-text {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .triangle-area {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      justify-items: center;
+      margin-top: 20px;
+    }
+
+    .triangle-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 18px;
+      padding: 10px;
+      width: 130px;
+      height: 125px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.03);
+    }
+
+    .triangle {
+      width: 110px;
+      height: 95px;
+    }
+
+    .side {
+      stroke: #334155;
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: 0.4s;
+    }
+
+    .side.active {
+      stroke: #facc15;
+      filter: drop-shadow(0 0 6px #facc15);
+    }
+
+    .triangle-label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .completed-message {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #22c55e;
+      display: none;
+    }
+
+    .quote {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        padding: 20px;
+      }
+
+      .triangle-area {
+        gap: 18px;
+      }
+
+      .triangle-box {
+        width: 120px;
+        height: 120px;
+      }
+
+      .timer {
+        font-size: 46px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>5-Min Study System</h1>
+
+    <p class="subtitle">
+      Study for 5 minutes. After every 5 minutes, one line is drawn.
+      Complete 4 triangles = 1 hour deep study.
+    </p>
+
+    <div class="timer" id="timer">05:00</div>
+
+    <div class="buttons">
+      <button class="start" onclick="startTimer()">Start</button>
+      <button class="pause" onclick="pauseTimer()">Pause</button>
+      <button class="manual" onclick="completeFiveMinutes()">+ Add Line</button>
+      <button class="reset" onclick="resetSystem()">Reset</button>
+    </div>
+
+    <div class="progress-text" id="progressText">
+      Lines Completed: 0 / 12
+    </div>
+
+    <div class="level-text" id="levelText">
+      0 minutes completed
+    </div>
+
+    <div class="triangle-area">
+
+      <div class="triangle-box">
+        <svg class="triangle" viewBox="0 0 120 105">
+          <line class="side" x1="60" y1="10" x2="15" y2="95"></line>
+          <line class="side" x1="60" y1="10" x2="105" y2="95"></line>
+          <line class="side" x1="15" y1="95" x2="105" y2="95"></line>
+        </svg>
+        <div class="triangle-label">15 mins</div>
+      </div>
+
+      <div class="triangle-box">
+        <svg class="triangle" viewBox="0 0 120 105">
+          <line class="side" x1="60" y1="10" x2="15" y2="95"></line>
+          <line class="side" x1="60" y1="10" x2="105" y2="95"></line>
+          <line class="side" x1="15" y1="95" x2="105" y2="95"></line>
+        </svg>
+        <div class="triangle-label">30 mins</div>
+      </div>
+
+      <div class="triangle-box">
+        <svg class="triangle" viewBox="0 0 120 105">
+          <line class="side" x1="60" y1="10" x2="15" y2="95"></line>
+          <line class="side" x1="60" y1="10" x2="105" y2="95"></line>
+          <line class="side" x1="15" y1="95" x2="105" y2="95"></line>
+        </svg>
+        <div class="triangle-label">45 mins</div>
+      </div>
+
+      <div class="triangle-box">
+        <svg class="triangle" viewBox="0 0 120 105">
+          <line class="side" x1="60" y1="10" x2="15" y2="95"></line>
+          <line class="side" x1="60" y1="10" x2="105" y2="95"></line>
+          <line class="side" x1="15" y1="95" x2="105" y2="95"></line>
+        </svg>
+        <div class="triangle-label">60 mins</div>
+      </div>
+
+    </div>
+
+    <div class="completed-message" id="completedMessage">
+      🔥 1 Hour Study Completed!
+    </div>
+
+    <p class="quote">
+      Small 5-minute wins become one powerful hour.
+    </p>
+  </div>
+
+  <script>
+    let timeLeft = 5 * 60;
+    let timerInterval = null;
+    let completedLines = 0;
+
+    const timerDisplay = document.getElementById("timer");
+    const progressText = document.getElementById("progressText");
+    const levelText = document.getElementById("levelText");
+    const completedMessage = document.getElementById("completedMessage");
+    const lines = document.querySelectorAll(".side");
+
+    function updateTimerDisplay() {
+      let minutes = Math.floor(timeLeft / 60);
+      let seconds = timeLeft % 60;
+
+      timerDisplay.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    function updateProgressText() {
+      const minutesCompleted = completedLines * 5;
+      const trianglesCompleted = Math.floor(completedLines / 3);
+
+      progressText.textContent = "Lines Completed: " + completedLines + " / 12";
+      levelText.textContent =
+        minutesCompleted + " minutes completed | " +
+        trianglesCompleted + " triangle completed";
+
+      if (completedLines === 12) {
+        progressText.textContent = "4 Triangles Completed: 1 Hour Done!";
+        levelText.textContent = "60 minutes completed | Deep work victory";
+        completedMessage.style.display = "block";
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval !== null) return;
+      if (completedLines >= 12) return;
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+
+          completeFiveMinutes();
+
+          timeLeft = 5 * 60;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function completeFiveMinutes() {
+      if (completedLines >= 12) return;
+
+      lines[completedLines].classList.add("active");
+      completedLines++;
+
+      updateProgressText();
+
+      timeLeft = 5 * 60;
+      updateTimerDisplay();
+    }
+
+    function resetSystem() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+
+      timeLeft = 5 * 60;
+      completedLines = 0;
+
+      lines.forEach(line => {
+        line.classList.remove("active");
+      });
+
+      completedMessage.style.display = "none";
+
+      updateTimerDisplay();
+      updateProgressText();
+    }
+
+    updateTimerDisplay();
+    updateProgressText();
+  </script>
+
+</body>
+</html>
